@@ -1,0 +1,27 @@
+// This is your Prisma schema file
+// Docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"        // we are using SQLite for now
+  url      = "file:./dev.db" // database file
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Review {
+  id          String   @id @default(cuid())   // unique ID
+  projectName String                        // name of the project
+  model       String                        // which LLM was used
+  createdAt   DateTime @default(now())      // when review was created
+
+  // Arrays replaced with JSON (since SQLite does not support String[])
+  tags        Json                          // store as ["tag1","tag2"]
+  filePaths   Json                          // store as ["file1.ts","file2.ts"]
+
+  summary     String                        // summary of review
+  scores      Json                          // { readability: 8, modularity: 7, ... }
+  suggestions Json                          // array of suggestions [{title, rationale, ...}]
+  rawReport   Json                          // full raw JSON response from model
+}
